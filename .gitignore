@@ -1,0 +1,23 @@
+# --- Secrets and credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials
+.aws/
+kubeconfig*
+
+CLAUDE.md
+docs/private/
+*.private.md
+.claude/
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

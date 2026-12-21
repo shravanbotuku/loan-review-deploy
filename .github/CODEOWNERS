@@ -1,0 +1,5 @@
+# One maintainer owns everything. Production values are listed on their own so that, when more
+# owners join, review of a production change cannot be dropped by accident.
+*              @shravanbotuku
+/.github/      @shravanbotuku
+/*/values-prod.yaml  @shravanbotuku

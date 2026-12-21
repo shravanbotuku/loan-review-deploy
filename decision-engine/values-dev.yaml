@@ -1,0 +1,20 @@
+# Values for the gitops chart charts/app. The platform sets app, application, team,
+# exposure, edge and domain from the tenant file; they are not set here.
+# decision-engine has no ingress: only loan-review api calls it, inside the namespace.
+image:
+  # Registry host comes from the infra repo once the ECR repositories exist (phase 2).
+  repository: REGISTRY_HOST/loan-review/decision-engine
+  digest: "" # CI writes the image digest here on release (phase 2)
+
+port: 8080
+
+replicas:
+  min: 2
+  max: 4
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
