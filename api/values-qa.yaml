@@ -1,0 +1,35 @@
+# TEMPLATE for the qa environment. Copy of values-dev.yaml; change it when qa is switched on in the tenant file
+# (environments.qa: true in eks-platform-gitops) and after the image is pushed in phase 2.
+# (platform-set values come from the tenant file, see values-dev.yaml)
+
+image:
+  # Placeholder until phase 2 (ECR repository and the CI that pushes images). CI will then write
+  # the digest below on every release and drop the tag.
+  repository: registry.example.com/loan-review/api
+  digest: ""
+  tag: "0.1.0"
+
+port: 8080
+
+replicas:
+  min: 2
+  max: 4
+  targetCPUUtilizationPercentage: 70
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+
+# Inside the same namespace, services are reached through their ClusterIP Service on port 80.
+env:
+  - name: DECISION_ENGINE_URL
+    value: http://decision-engine.loan-review.svc.cluster.local
+  - name: AUDIT_URL
+    value: http://audit.loan-review.svc.cluster.local
+
+metrics:
+  enabled: true
+  path: /metrics
