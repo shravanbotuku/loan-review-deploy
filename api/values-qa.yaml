@@ -11,9 +11,10 @@ image:
 
 port: 8080
 
+# One pod only until PostgreSQL arrives (phase 2): data is in memory, so a second pod would hold different data.
 replicas:
-  min: 2
-  max: 4
+  min: 1
+  max: 1
   targetCPUUtilizationPercentage: 70
 
 resources:
