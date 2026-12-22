@@ -16,4 +16,4 @@ itself from the tenant file, so these files cannot change them.
 | prod | a release of the service, reviewed through CODEOWNERS |
 
 Images are built once and the same digest is promoted. Until the image pipeline exists (ECR, CI), the
-values use a placeholder repository and a tag.
+values hold the image name only (the platform adds the registry address at deploy time) and a placeholder tag.

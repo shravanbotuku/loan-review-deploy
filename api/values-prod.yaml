@@ -3,9 +3,10 @@
 # (platform-set values come from the tenant file, see values-dev.yaml)
 
 image:
-  # Placeholder until phase 2 (ECR repository and the CI that pushes images). CI will then write
-  # the digest below on every release and drop the tag.
-  repository: registry.example.com/loan-review-api
+  # Image name only (the ECR repository has the same name). The platform adds the registry address
+  # at deploy time, so no registry host or account ID is written in Git.
+  # Until phase 2 the tag below is a placeholder; CI will then write the digest and drop the tag.
+  repository: loan-review-api
   digest: ""
   tag: "0.1.0"
 
