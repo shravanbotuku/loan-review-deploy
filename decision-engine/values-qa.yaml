@@ -2,8 +2,9 @@
 # exposure, edge and domain from the tenant file; they are not set here.
 # decision-engine has no ingress: only loan-review api calls it, inside the namespace.
 image:
-  # Registry host comes from the infra repo once the ECR repositories exist (phase 2).
-  repository: REGISTRY_HOST/loan-review-decision-engine
+  # Image name only (the ECR repository has the same name). The platform adds the registry address
+  # at deploy time, so no registry host or account ID is written in Git.
+  repository: loan-review-decision-engine
   digest: "" # CI writes the image digest here on release (phase 2)
 
 port: 8080
