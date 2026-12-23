@@ -5,7 +5,7 @@ image:
   # Image name only (the ECR repository has the same name). The platform adds the registry address
   # at deploy time, so no registry host or account ID is written in Git.
   repository: loan-review-audit
-  digest: "" # set by hand in a reviewed pull request; empty until an image is released
+  digest: "sha256:ec9661b62242b68e6854453fa66d186640bd9508274496eba962ed6e0ee8ba37" # set by hand in a reviewed pull request
 
 port: 8080
 
