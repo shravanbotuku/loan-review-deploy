@@ -5,11 +5,12 @@ image:
   # Image name only (the ECR repository has the same name). The platform adds the registry address
   # at deploy time, so no registry host or account ID is written in Git.
   repository: loan-review-audit
-  digest: "" # CI writes the image digest here on release (phase 2)
+  digest: "" # set by hand in a reviewed pull request; empty until an image is released
 
 port: 8080
 
-# One pod only until PostgreSQL arrives (phase 2): data is in memory, so a second pod would hold different data.
+# One pod only. The PostgreSQL store is merged but has not run on RDS yet; the in-memory store is per pod,
+# so a second pod would hold different data. Raise this only after the database store works.
 replicas:
   min: 1
   max: 1
