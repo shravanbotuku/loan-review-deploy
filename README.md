@@ -11,9 +11,11 @@ itself from the tenant file, so these files cannot change them.
 
 | Environment | Reaches it by |
 |---|---|
-| dev | merge to `main` of a service repo (CI writes the new image digest) |
+| dev | merge to `main` of a service repo builds and pushes the image to ECR; a reviewed pull request here sets its digest |
 | qa | a pre-release of the service |
 | prod | a release of the service, reviewed through CODEOWNERS |
 
-Images are built once and the same digest is promoted. Until the image pipeline exists (ECR, CI), the
-values hold the image name only (the platform adds the registry address at deploy time) and a placeholder tag.
+Images are built once and the same digest is promoted. CI in each service repo pushes the image to ECR as
+`git-<commit sha>`, but it does not write to this repo: the digest is set by hand in a reviewed pull request. No digest is
+set yet and nothing has been deployed to a cluster. The values hold the image name only (the platform adds the
+registry address at deploy time) and a placeholder tag.

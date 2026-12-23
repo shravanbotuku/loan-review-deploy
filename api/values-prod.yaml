@@ -1,18 +1,19 @@
 # TEMPLATE for the prod environment. Copy of values-dev.yaml; change it when prod is switched on in the tenant file
-# (environments.prod: true in eks-platform-gitops) and after the image is pushed in phase 2.
+# (environments.prod: true in eks-platform-gitops) and after an image has been released.
 # (platform-set values come from the tenant file, see values-dev.yaml)
 
 image:
   # Image name only (the ECR repository has the same name). The platform adds the registry address
   # at deploy time, so no registry host or account ID is written in Git.
-  # Until phase 2 the tag below is a placeholder; CI will then write the digest and drop the tag.
+  # The tag below is a placeholder. A reviewed pull request sets the digest by hand and drops the tag.
   repository: loan-review-api
   digest: ""
   tag: "0.1.0"
 
 port: 8080
 
-# One pod only until PostgreSQL arrives (phase 2): data is in memory, so a second pod would hold different data.
+# One pod only. The PostgreSQL store is merged but has not run on RDS yet; the in-memory store is per pod,
+# so a second pod would hold different data. Raise this only after the database store works.
 replicas:
   min: 1
   max: 1
